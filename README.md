@@ -228,16 +228,38 @@ Result     : *** ALL 16 BYTES VERIFIED PASS ***
 
 ## 🚀 Quick Execution Guide
 
-### IMPORTANT: Terminal Working Directory
-Make sure your terminal is in the project root folder **`Grain-PRG-45`**:
+### 🌟 Master 1-Click Execution (Run Entire Project at Once)
+The **[`run_master.sh`](run_master.sh)** script unifies all commands, prerequisite checks, verification stages, PPA report generation, and executive dashboards into a single command:
 
 ```bash
 cd "/home/jeevan/Desktop/my projects/Grain-PRG-45"
+
+# Run entire project at once (Sim + Synth + PnR + STA + PPA Reports + Dashboard)
+bash run_master.sh
+# or:
+./run_master.sh
 ```
+
+#### Master Script Options & Shortcuts:
+| Command | Description |
+|:---|:---|
+| `bash run_master.sh` | **1-Click**: Run full end-to-end 45nm ASIC flow + reports + dashboard |
+| `bash run_master.sh --menu` | Launch interactive numbered menu (ideal for live demos & viva) |
+| `bash run_master.sh --sim` | Run Icarus Verilog RTL simulation & 16-byte verification |
+| `bash run_master.sh --synth` | Run Yosys logic synthesis (NanGate 45nm cell mapping) |
+| `bash run_master.sh --pnr` | Run OpenROAD Physical Design via Docker (Floorplan + PDN + P&R) |
+| `bash run_master.sh --sta` | Run OpenSTA static timing analysis (setup & hold slacks) |
+| `bash run_master.sh --reports` | Generate OpenLane-style PPA reports (Area, Timing, Power) |
+| `bash run_master.sh --dashboard` | Display formatted PPA metrics table in terminal |
+| `bash run_master.sh --layout` | Open routed 45nm layout in OpenROAD GUI |
+| `bash run_master.sh --wave` | Open simulation waveforms in GTKWave |
+| `bash run_master.sh --web` | Launch interactive Step-by-Step Web Visualizer on port 8000 |
+| `bash run_master.sh --sky130` | Run baseline SkyWater 130nm flow for comparison |
+| `bash run_master.sh --clean` | Clean temporary build logs and simulation outputs |
 
 ---
 
-### Option 1 — 1-Click Full ASIC Flow (Simulation + Synthesis + P&R + STA)
+### Option 1 — Run from `flow_45nm_128bit/run_128bit.sh`
 Run from project root `Grain-PRG-45`:
 ```bash
 cd "/home/jeevan/Desktop/my projects/Grain-PRG-45"
